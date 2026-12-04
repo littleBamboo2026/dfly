@@ -30,8 +30,10 @@ dfly/
 │   ├── build-data.mjs         生成 public/data/drones.json
 │   └── serve.mjs              本地静态预览（零依赖）
 ├── tests/
-│   ├── check_data.mjs         数据与部署形态检查
+│   ├── check_data.mjs         数据结构与参数合法性
 │   ├── check_drone3d.mjs      场景图与拆解（Node，无 GPU）
+│   ├── check_site.mjs         部署形态（相对路径、无内联脚本、Pages 配置）
+│   ├── check_serve.mjs        预览服务器按浏览器方式请求（含目录穿越防护）
 │   └── check_dom.mjs          jsdom 驱动真实页面
 ├── docs/{design.md, development.md, deploy.md, testing.md}
 ├── wrangler.toml              Pages 配置（pages_build_output_dir = "./public"）

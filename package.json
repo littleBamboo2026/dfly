@@ -7,7 +7,7 @@
   "scripts": {
     "build:data": "node scripts/build-data.mjs",
     "start": "node scripts/serve.mjs",
-    "test": "node tests/check_data.mjs && node tests/check_drone3d.mjs",
+    "test": "node tests/check_data.mjs && node tests/check_drone3d.mjs && node tests/check_site.mjs && node tests/check_serve.mjs && node tests/check_dom.mjs",
     "deploy": "wrangler pages deploy ./public --project-name=dfly"
   },
   "devDependencies": {

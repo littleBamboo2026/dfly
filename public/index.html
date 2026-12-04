@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dfly · 无人机 3D 拆解图</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/errors.js"></script>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <header>
+      <h1>dfly</h1>
+      <p class="sub">无人机 3D 拆解图</p>
+    </header>
+
+    <section>
+      <h2>无人机类别</h2>
+      <div id="category-buttons" class="seg" role="group" aria-label="无人机类别"></div>
+      <p id="category-blurb" class="hint"></p>
+    </section>
+
+    <section>
+      <h2>拆解</h2>
+      <input type="range" id="explode" min="0" max="100" step="1" value="0" aria-label="拆解程度">
+      <div class="row">
+        <button type="button" id="btn-explode">全部拆开</button>
+        <button type="button" id="btn-reset">复原</button>
+      </div>
+      <label class="check"><input type="checkbox" id="toggle-labels" checked> 显示部件标签</label>
+    </section>
+
+    <section>
+      <h2>部件 <span id="part-count" class="count"></span></h2>
+      <div id="part-list"></div>
+    </section>
+  </aside>
+
+  <main id="stage">
+    <div id="view-root"></div>
+    <div id="labels"></div>
+    <div id="banner" hidden></div>
+  </main>
+
+  <aside id="panel">
+    <h2 id="panel-title">机型概览</h2>
+    <div id="panel-body"></div>
+  </aside>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
