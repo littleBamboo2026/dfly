@@ -1,0 +1,16 @@
+{
+  "name": "dfly",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "3D exploded view of drone parts — static site for Cloudflare Pages",
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node tests/check_data.mjs && node tests/check_drone3d.mjs",
+    "deploy": "wrangler pages deploy ./public --project-name=dfly"
+  },
+  "devDependencies": {
+    "jsdom": "^28.0.0"
+  }
+}
