@@ -85,10 +85,42 @@ npm install        # 安装 jsdom（仅测试需要）
 npm test           # 依次运行 check_data / check_drone3d / check_site / check_serve / check_dom
 ```
 
-## 6. 测试结果
+## 6. 测试结果（实测）
 
-（最后阶段回填）
+**`npm test` → 5 个检查脚本全部通过**（check_data / check_drone3d / check_site / check_serve / check_dom）
+
+| ID | 结果 | 证据 |
+|---|---|---|
+| T01 | 通过 | `categories: [multirotor, fixedwing, vtol, fpv, hexacopter]` |
+| T02 | 通过 | 部件数 27 / 16 / 24 / 20 / 30，均达到各类下限，合计 117 |
+| T03–T05 | 通过 | 117 个部件 id 唯一、分组与形状合法、尺寸为正、坐标有限、颜色为 `#rrggbb`、每架都有基准件 |
+| T06 | 通过 | 每架场景图部件数与数据一致（27 / 16 / 24 / 20 / 30） |
+| T07 | 通过 | `e = 0` 时全部部件回到装配位置 |
+| T08 | 通过 | `e = 1` 时可动部件全部到位：26 / 15 / 23 / 19 / 29 个移动，基准件不动 |
+| T09–T10 | 通过 | 阶段顺序成立；`e = 0.5` 时 stage 1 已完成、stage 3 尚未开始 |
+| T11 | 通过 | 选中部件发光，其余为 0，取消后恢复 |
+| T12 | 通过 | 所有部件世界坐标为有限数 |
+| T13 | 通过 | 初始：类别 multirotor、机型 quad-photo、列表 27 项、场景图 27 个部件 |
+| T14 | 通过 | 切到 fixedwing：机型 fw-mapping、列表 16 项、场景图 16 个部件 |
+| T15 | 通过 | 选中 `fuselage`（机身），面板显示名称、分组、说明 |
+| T16 | 通过 | 拆解滑块 100%：机头 `z` 由 0.41 移到 0.67 |
+| T17 | 通过 | "复原"回到 `e = 0` 并清空选中；"全部拆开"到 `e = 1` |
+| T18 | 通过 | 横幅 `3D 视图不可用（Error creating WebGL context.）…`，列表与面板仍可用；`errors.js` 与未处理拒绝均为空 |
+| T19–T21 | 通过 | 引用仅 `css/app.css`、`js/errors.js`、`js/app.js`，全部相对路径且文件存在；无内联脚本；`pages_build_output_dir = "./public"`、含 CSP 与缓存头、源码无 `/api/` 调用与远程 URL |
+| T23 | 通过 | `/`、`/data/drones.json`、`/js/app.js`、`/css/app.css`、`/vendor/three.module.min.js`、`/_headers` 均 200；`/nope.js` 为 404；三种目录穿越均被拒且未泄露文件 |
+| T22 | 通过 | 4 个阶段提交各自独立并已推送，本地与 `origin/main` 一致 |
 
 ## 7. 结论与遗留问题
 
-（最后阶段回填）
+**结论**：A1–A7 全部通过；A8 通过（4 个阶段提交均已推送）。
+
+**遗留问题**
+
+1. **未在真实浏览器中验证 WebGL 渲染**：本机没有浏览器。已验证的是场景图构建、拆解、阶段与高亮（Node）、
+   页面交互与 3D 失败降级（jsdom）、静态服务形态（HTTP）。**未验证**的是 `scene3d.js` 里的渲染器、
+   轨道控制、raycast 拾取与标签投影。请在有 GPU 的机器上打开页面确认 3D 画面与点选。
+2. **未执行 Cloudflare 部署**：没有 API Token，且不接收账号密码。仓库已备好 `wrangler.toml`、
+   `public/_headers` 与可直接部署的 `public/`，拿到 Token 后一条命令即可（见 `docs/deploy.md` §7）。
+3. **jsdom 28 的 API 变化**：`ResourceLoader` 已移除，改用
+   `resources: { interceptors: [requestInterceptor(...)] }`；且 jsdom 是 CommonJS，需从默认导入解构。
+4. 部件为通用示意结构、参数为典型值，不是任何真实机型的精确数据。
