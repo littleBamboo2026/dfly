@@ -126,6 +126,10 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .kv span:nth-child(odd) { color: var(--muted); }
 .kv span:nth-child(even) { text-align: right; font-variant-numeric: tabular-nums; }
 
+.notfound { max-width: 520px; margin: 12vh auto; padding: 24px; text-align: center; }
+.notfound h1 { font-size: 56px; margin: 0 0 8px; }
+.notfound a { color: var(--accent); }
+
 @media (max-width: 1100px) {
   #app { grid-template-columns: 240px minmax(0, 1fr) 280px; }
 }

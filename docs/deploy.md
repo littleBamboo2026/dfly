@@ -65,19 +65,28 @@ Pages 自带预览部署与一键回滚。
 ```bash
 export CLOUDFLARE_API_TOKEN=...     # 不要写进仓库
 export CLOUDFLARE_ACCOUNT_ID=...
+npx wrangler pages project create dfly --production-branch=main   # wrangler 4.x 不会自动建项目
 npx wrangler pages deploy ./public --project-name=dfly
 ```
 
-部署后验证（逐项用部署域名实测）：
+### 已部署（2026-12-05）
 
-- [ ] `/` 返回 200，HTML
-- [ ] 页面引用的每个资源（css / js / vendor / data）返回 200
-- [ ] `data/drones.json` 可解析且含 5 个类别
-- [ ] 浏览器控制台无报错（需在有 GPU 的机器上确认 3D 画面）
-- [ ] Pages 日志无异常
+- 项目 `dfly`，生产分支 `main`，项目域名 **https://dfly-8zs.pages.dev**
+- 每次部署另有独立地址（例如 `https://e61c264c.dfly-8zs.pages.dev`）
+
+用部署域名实测的结果：
+
+| 检查 | 结果 |
+|---|---|
+| `/` | 200，`text/html` |
+| `/css/app.css`、`/js/errors.js`、`/js/app.js`、`/js/drone3d.js`、`/js/palette.js`、`/js/scene3d.js` | 200，类型正确 |
+| `/data/drones.json` | 200，5 个类别、117 个部件 |
+| `/vendor/three.module.min.js` | 200，670 681 B |
+| `_headers` 是否生效 | CSP、`X-Content-Type-Options`、`Referrer-Policy`、`X-Frame-Options` 均在响应中；`/vendor/*` 一年 immutable、`/data/*` 300 秒、HTML 每次校验 |
+| 未知路径 | 404（站点自带 `public/404.html`；没有它时 Pages 会静默回落到 `index.html` 并返回 200） |
 
 ## 8. 未验证项
 
-**本次未执行真实部署**：没有 Cloudflare API Token，且不接收账号密码。
-仓库内已备好 `wrangler.toml`、`public/_headers` 与可直接部署的 `public/` 目录；
-拿到 Token 后执行上面一条命令即可，验证清单见 §7。
+- **真实浏览器中的 3D 渲染与点选**：本机没有浏览器，部署后只做了 HTTP 层验证；
+  场景图、拆解与交互逻辑由 `npm test` 在 Node 与 jsdom 中验证。
+- **自定义域名**：未绑定，当前使用 `pages.dev` 子域。

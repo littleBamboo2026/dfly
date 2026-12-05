@@ -47,5 +47,11 @@ for (const source of sources) {
 const css = await readFile(resolve(PUBLIC, 'css/app.css'), 'utf8');
 assert.ok(!/url\(\s*['"]?https?:/i.test(css), 'css must not load remote assets');
 
+// --- the site ships its own 404 page ---
+const notFound = await readFile(resolve(PUBLIC, '404.html'), 'utf8');
+assert.match(notFound, /404/, 'the 404 page says 404');
+assert.ok(!/<script/i.test(notFound), 'the 404 page needs no script');
+summary.notFoundPage = true;
+
 summary.static = true;
 console.log(JSON.stringify(summary));

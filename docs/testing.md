@@ -70,6 +70,7 @@
 | T20 | A7 | 脚本标签 | 每个 `<script>` 都带 `src`，没有内联代码 |
 | T21 | A7 | `wrangler.toml`、`public/_headers` 与前端源码 | Pages 输出目录为 `./public`；含 CSP 与缓存头；源码无 `/api/` 调用、无远程资源 |
 | T23 | A7 | 预览服务器按浏览器方式请求 | `/`、`/data/drones.json`、`/js/app.js`、`/css/app.css`、`/vendor/three.module.min.js` 均为 200；缺失文件 404；目录穿越被拒且不泄露文件 |
+| T24 | A7 | 站点自带 404 页面 | `public/404.html` 存在、包含 404 字样且不含脚本（部署后未知路径才不会被静默回落到首页） |
 
 ### 4.5 过程
 
